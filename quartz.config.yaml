@@ -252,6 +252,9 @@ plugins:
     enabled: true
     options: {}
     order: 50
+  - source: ./plugins/sidenotes
+    enabled: true
+    order: 100
 layout:
   groups:
     toolbar:

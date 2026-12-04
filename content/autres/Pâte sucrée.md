@@ -44,21 +44,7 @@ Abaisser à environ 3mm un des pâtons au rouleau entre 2 feuilles de papier cui
 
 > À chaque fois que la pâte devient trop fragile ou collante, la replacer au frigo.
 
-Découper le fond à la taille du cercle à pâtisserie. Integrér les chutes au second pâton et l'applatir en un grand rectangle : 
-
-> | Diamètre (cm) | Taille du rectangle pour les bords |
-> |---|---|
-> | 10 | 12 x 18 |
-> | 12 | 12 x 20 |
-> | 14 | 12 x 24 |
-> | 16 | 12 x 28 |
-> | 18 | 12 x 30 |
-> | 20 | 12 x 33 |
-> | 22 | 12 x 36 |
-> | 24 | 12 x 40 |
-> | 26 | 12 x 42 |
-> | 28 | 12 x 46 |
-> | 30 | 12 x 50 |
+Découper le fond à la taille du cercle à pâtisserie. Integrér les chutes au second pâton et l'applatir en un grand rectangle.[^taille]
 
 Couper le rectangle en deux bandes de 6cm.
 
@@ -81,3 +67,19 @@ Retirer le cercle et laisser refroidir. Râper les bords avec une #râpe micropl
 Optionnel : mélanger 75 % de @?jaune d'oeuf{} et 25 % de @?crème liquide{}. Dorer l'intérieur et l'extérieur au pinceau, puis cuire de nouveau 8 à 10 minutes
 
 > La dorure fonce encore après la sortie du four.
+
+[^taille]: Taille du rectangle pour les bords, selon le diamètre du cercle :
+
+    | Diamètre (cm) | Rectangle (cm) |
+    |---|---|
+    | 10 | 12 x 18 |
+    | 12 | 12 x 20 |
+    | 14 | 12 x 24 |
+    | 16 | 12 x 28 |
+    | 18 | 12 x 30 |
+    | 20 | 12 x 33 |
+    | 22 | 12 x 36 |
+    | 24 | 12 x 40 |
+    | 26 | 12 x 42 |
+    | 28 | 12 x 46 |
+    | 30 | 12 x 50 |

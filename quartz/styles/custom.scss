@@ -1,3 +1,109 @@
+@use "sass:map";
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Sidenotes (plugins/sidenotes). On screens wide enough for an extra column, pages with
+// sidenotes get a notes column between the content and the right sidebar. On smaller screens,
+// a click on the note number shows the note under the line.
+$sidenoteColumnWidth: 260px;
+$sidenoteGap: 1.5rem;
+$gridColumnGap: map.get($desktopGrid, columnGap);
+$sidenoteColumn: "(min-width: #{map.get($breakpoints, desktop) + $sidenoteColumnWidth})";
+
+.sidenote-toggle {
+  display: none;
+}
+
+.sidenote-ref {
+  cursor: pointer;
+  color: var(--secondary);
+}
+
+.sidenote {
+  display: none;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--darkgray);
+
+  & > sup:first-child {
+    color: var(--secondary);
+  }
+}
+
+// The <p> that holds the reference of a note with a table is a <div>: a <p> cannot hold a table.
+.sidenote-paragraph {
+  margin: 1em 0;
+  line-height: 1.6rem;
+  color: var(--darkgray);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.step-block .sidenote-paragraph {
+  margin: 0;
+  line-height: 1.6;
+}
+
+div.sidenote {
+  & p {
+    margin: 0;
+    line-height: inherit;
+  }
+
+  & .table-container > table {
+    margin: 0.4rem 0;
+    padding: 0;
+
+    th,
+    td {
+      min-width: 0;
+      padding: 0.1rem 0.6rem 0.1rem 0;
+      line-height: 1.4;
+    }
+  }
+}
+
+.sidenote-toggle:checked + .sidenote {
+  display: block;
+  margin: 0.5rem 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--lightgray);
+}
+
+// The note floats out of its paragraph into the notes column. A step block has a right
+// padding, so its notes must move further to reach the same column.
+.step-block {
+  --sidenote-inset: 0.9rem;
+}
+
+@media all and #{$sidenoteColumn} {
+  .page:has(.sidenote) {
+    max-width: calc(#{map.get($breakpoints, desktop)} + 300px + #{$sidenoteColumnWidth});
+
+    & > #quartz-body {
+      grid-template-columns: #{$sidePanelWidth} auto #{$sidenoteColumnWidth} #{$sidePanelWidth};
+      grid-template-areas:
+        "grid-sidebar-left grid-header . grid-sidebar-right"
+        "grid-sidebar-left grid-center . grid-sidebar-right"
+        "grid-sidebar-left grid-footer . grid-sidebar-right";
+    }
+  }
+
+  .sidenote-ref {
+    cursor: default;
+  }
+
+  .sidenote,
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+    float: right;
+    clear: right;
+    width: calc(#{$sidenoteColumnWidth} - #{$sidenoteGap});
+    margin: 0.2rem
+      calc(-1 * (#{$sidenoteColumnWidth} + #{$gridColumnGap} + var(--sidenote-inset, 0px))) 0.75rem
+      0;
+    padding: 0;
+    border: none;
+  }
+}
