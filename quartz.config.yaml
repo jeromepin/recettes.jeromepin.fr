@@ -255,6 +255,9 @@ plugins:
   - source: ./plugins/sidenotes
     enabled: true
     order: 100
+  - source: ./plugins/print
+    enabled: true
+    order: 110
 layout:
   groups:
     toolbar:

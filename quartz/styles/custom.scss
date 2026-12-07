@@ -107,3 +107,118 @@ div.sidenote {
     border: none;
   }
 }
+
+// Print (plugins/print): the page content only, in light colors, with each sidenote under its line.
+.print-button {
+  font-size: 0.85rem;
+  padding: 0.2rem 0.6rem;
+  color: var(--secondary);
+  background: transparent;
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--secondary);
+  }
+}
+
+.print-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@page {
+  margin: 1.5cm;
+}
+
+@media print {
+  // The light mode colors of quartz.config.yaml, with a white page. The selector must win over
+  // `:root[saved-theme="dark"]`.
+  html:root[saved-theme] {
+    --light: #ffffff;
+    --lightgray: #e5e5e5;
+    --gray: #b8b8b8;
+    --darkgray: #4e4e4e;
+    --dark: #2b2b2b;
+    --secondary: #284b63;
+    --tertiary: #84a59d;
+  }
+
+  .sidebar,
+  .page-header .breadcrumb-container,
+  .note-properties,
+  .content-meta,
+  .servings-btn,
+  .print-button,
+  .print-row,
+  .popover,
+  .page-footer,
+  footer,
+  .step-block:empty {
+    display: none !important;
+  }
+
+  .page,
+  .page:has(.sidenote) {
+    max-width: none;
+    margin: 0;
+
+    & > #quartz-body {
+      display: block;
+      padding: 0;
+    }
+  }
+
+  html {
+    font-size: 13px;
+  }
+
+  .center > hr {
+    display: none;
+  }
+
+  .ing-list,
+  .cookware-list {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .step-block {
+    margin-bottom: 0.3rem;
+    padding: 0.3rem 0.8rem;
+  }
+
+  .recipe-source::after {
+    content: " (" attr(href) ")";
+    color: var(--darkgray);
+  }
+
+  .sidenote-ref {
+    cursor: default;
+  }
+
+  .sidenote,
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0.4rem 0;
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--lightgray);
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .step-block,
+  .ing-list li,
+  .cookware-list li,
+  tr,
+  .sidenote {
+    break-inside: avoid;
+  }
+}

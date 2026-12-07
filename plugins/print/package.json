@@ -1,0 +1,6 @@
+{
+  "name": "print",
+  "private": true,
+  "type": "module",
+  "main": "./index.js"
+}
